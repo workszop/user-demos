@@ -252,8 +252,13 @@ button { font: inherit; color: inherit; }
 .edu-seg button:hover { background: var(--paper-3); }
 .edu-seg button.active { background: var(--yellow); color: var(--yellow-ink); }
 
-.page-head { width: 100%; max-width: 1600px; margin: 0 auto; padding: 22px 30px 20px; text-align: left; }
-.app-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.3rem, 4vw, 3.1rem); letter-spacing: -.025em; line-height: 1.05; color: var(--ink); margin: 0; }
+.edu-app-title { margin: 0 0 0 14px; padding-left: 14px; border-left: 1px solid var(--line-2, #d9d3c7);
+  font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.2;
+  color: var(--ink-2, #4a4540); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+@media (max-width: 640px) { .edu-app-title { font-size: 15px; margin-left: 10px; padding-left: 10px; } }
+
+.page-head { width: 100%; max-width: 1600px; margin: 0 auto; padding: 14px 30px 12px; text-align: left; }
+.page-q { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 2vw, 1.5rem); letter-spacing: -.015em; line-height: 1.25; color: var(--ink); margin: 0; }
 
 /* ─── Stage (focus slots) ─── */
 .band { flex: 1; display: flex; background: var(--paper-2); border-top: 1px solid var(--line-2); min-height: 0; }
@@ -506,7 +511,9 @@ button { font: inherit; color: inherit; }
   .hdr-l, .edu-header-inner .grow { display: none; }
   .edu-header-inner #scSeg { order: 3; flex-basis: 100%; justify-content: center; margin-bottom: 6px; }
   .edu-header-inner #langSeg { margin-left: auto; }
-  .page-head { padding: 18px 16px 16px; }
+  .edu-header-inner { gap: 8px; }
+  .edu-app-title { flex: 1 1 0; }  /* shrink instead of pushing PL/EN onto its own row */
+  .page-head { padding: 12px 16px 10px; }
   .stage-wrap { padding: 14px 16px 20px; }
   .band, .stage-wrap { flex: none; min-height: auto; }
   .stage { flex: none; grid-template-columns: 1fr; min-height: 0; gap: 14px; }
@@ -525,6 +532,7 @@ button { font: inherit; color: inherit; }
 <header class="edu-header"><div class="edu-header-inner">
   <img class="edu-logo" alt="edulab" src="edulab-mark-ink.png">
   <span class="edu-wordmark">edulab</span>
+  <h1 class="edu-app-title" data-i18n="title"></h1>
   <span class="grow"></span>
   <span class="hdr-l" data-i18n="scenarioLabel"></span>
   <div class="edu-seg" role="group" id="scSeg"></div>
@@ -535,7 +543,7 @@ button { font: inherit; color: inherit; }
 </div></header>
 
 <header class="page-head">
-  <h1 class="app-title" data-i18n="title"></h1>
+  <p class="page-q" data-i18n="question"></p>
 </header>
 
 <main class="band">
@@ -691,7 +699,7 @@ const WEAK_SCORE = 0.6;  // a retrieved chunk below this score does not really m
 
 const T = {
   pl: {
-    title: 'RAG od środka: co dzieje się między pytaniem a odpowiedzią?',
+    title: 'RAG od środka', question: 'Co dzieje się między pytaniem a odpowiedzią?',
     deviceTitle: 'Ekran użytkownika', engineTitle: 'Co dzieje się w tle',
     sideLabel: 'Drugi plan', sideHint: 'Zamień panele (F)',
     lane_device: 'Ekran', lane_engine: 'Zaplecze',
@@ -736,7 +744,7 @@ const T = {
     sourcesChecked: 'Sprawdzone fragmenty (bez odpowiedzi)', noSource: 'brak źródła w bazie',
   },
   en: {
-    title: 'RAG inside out: what happens between a question and its answer?',
+    title: 'RAG inside out', question: 'What happens between a question and its answer?',
     deviceTitle: 'User screen', engineTitle: 'Behind the scenes',
     sideLabel: 'Second view', sideHint: 'Swap panels (F)',
     lane_device: 'Screen', lane_engine: 'Back end',
