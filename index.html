@@ -253,8 +253,13 @@ button { font: inherit; color: inherit; }
 .edu-seg button.active { background: var(--yellow); color: var(--yellow-ink); }
 
 .edu-app-title { margin: 0 0 0 14px; padding-left: 14px; border-left: 1px solid var(--line-2, #d9d3c7);
-  font-family: var(--font-display); font-weight: 600; font-size: 19px; letter-spacing: -.01em; line-height: 1.2;
+  font-family: var(--font-display); font-weight: 600; font-size: 38px; letter-spacing: -.02em; line-height: 1.1;
   color: var(--ink-2, #4a4540); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+/* bigger app title (38px) where the bar has room; step down where it would truncate */
+@media (max-width: 1101px) { .edu-app-title { font-size: 30px; } }
+@media (max-width: 1051px) { .edu-app-title { font-size: 24px; } }
+@media (max-width: 1013px) { .edu-app-title { font-size: 19px; } }
+@media (max-width: 768px) { .edu-app-title { font-size: 38px; } }
 @media (max-width: 640px) { .edu-app-title { font-size: 15px; margin-left: 10px; padding-left: 10px; } }
 
 .page-head { width: 100%; max-width: 1600px; margin: 0 auto; padding: 14px 30px 12px; text-align: left; }
